@@ -10,13 +10,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.ngocduyen.demo2">
-    <!--<uses-permission android:name="android.permission.INTERNET" />-->
-    <!--<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />-->
-    <!--<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />-->
-    <!--<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />-->
-    <!--<uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />-->
-    <!--<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />-->
-    <!--<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />-->
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -77,7 +70,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 ##### :two: create funcion `requestFile()`
 
-This function help we send request to app `Demo1 (Sharing app)` to get data we need.
+This function help we send request to app `other app (Sharing app)` to get data we need.
 
 ```java
 ....
@@ -93,7 +86,7 @@ protected void requestFile() {
 
 ##### :three: define function `onActivityResult()`
 
-Function help web handle data geted form app `Demo1 (Sharing app)`, web can get basic file info 
+Function help web handle data geted form app `other app (Sharing app)`, web can get basic file info 
 (Ex: file name, file size, file type,...) And show this data to screen
 
 ```java
