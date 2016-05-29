@@ -6,16 +6,50 @@
 
 ### :green_book: **Step 2** config sharing file in `AndroidManifest.xml`
 
+Defining a FileProvider for your app requires an entry.
+
 ```xml
 ...
-<intent-filter>
-<action android:name="android.intent.action.SEND_MULTIPLE" />
-    <category android:name="android.intent.category.DEFAULT" />
-    <data android:mimeType=“*/*" />
-</intent-filter>
-...
+<provider
+    android:name="android.support.v4.content.FileProvider"
+    android:authorities="com.example.ngocduyen.demo1.fileprovider"
+    android:exported="false"
+    android:grantUriPermissions="true">
+    <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/filepaths" />
+</provider>
+
 
 ```
+
+Create the file filepaths.xml in the res/xml/ subdirectory of your project with content.
+
+```xml
+<paths>
+    <files-path path="images/" name="images" />
+</paths>
+```
+
+To set up the Activity in your manifest, along with an intent filter that matches the action ACTION_PICK and the categories CATEGORY_DEFAULT and CATEGORY_OPENABLE. Also add MIME type filters for the files your app serves to other apps.
+
+```xml
+
+<intent-filter>
+    <action android:name="android.intent.action.MAIN" />
+    <category android:name="android.intent.category.LAUNCHER" />
+    <action
+        android:name="android.intent.action.PICK"/>
+    <category
+        android:name="android.intent.category.DEFAULT"/>
+    <category
+        android:name="android.intent.category.OPENABLE"/>
+    <data android:mimeType="text/plain"/>
+    <data android:mimeType="image/*"/>
+</intent-filter>
+```
+
+
+
 
 :pushpin: Read more code of file `AndroidManifest.xml` at [here](https://github.com/ngocduyen1902/sharing-file/blob/master/demo1/app/src/main/AndroidManifest.xml)
 
@@ -58,12 +92,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 ##### :two: Get list file and show list file be sharing
 
-  Use function `getFilesDir()` to get diretory of file in app `Demo1 (Sharing app)`. Define new object file in android to handle files in this diretory. Show list file in view
+  Use function `getFilesDir()` to get diretory of file in app `your app (Sharing app)`. Define new object file in android to handle files in this diretory. Show list file in view
 
 ```java
 ....
 
-// Bước 2: Lấy danh và hiển thị sách file chia sẻ vào listview
 mPrivateRootDir = getFilesDir();
 mImagesDir = new File(mPrivateRootDir, "images");
 mImageFiles = mImagesDir.listFiles();
@@ -80,7 +113,6 @@ files We get in the previous step
 ```java
 ....
 
-// Bước 3: Tạo URI sử dụng FileProvider
 Uri fileUri = FileProvider.getUriForFile(
             MainActivity.this,
             "com.example.ngocduyen.demo1.fileprovider",
@@ -96,7 +128,6 @@ Define new [Intent](https://developer.android.com/reference/android/content/Inte
 ```java
 ....
 
-// Bước 4: Khởi tạo Intent
 Intent mResultIntent = new Intent("com.example.ngocduyen.demo1.ACTION_RETURN_FILE");
 ....
 
@@ -109,7 +140,6 @@ Use function `addFlags()` of Class `Intent` to grant permissions for this url
 ```java
 ....
 
-// Bước 5: Cấp quyền tạm thời
 mResultIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 ....
 
@@ -118,12 +148,11 @@ mResultIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
 Use method `setDataAndType()` to assign data need handle to intent be created in previous step
 
-Assign this intent to result when have request of other app `Demo2 (Requesting App)`
+Assign this intent to result when have request of other app `other app (Requesting App)`
 
 ```java
 ....
 
-// Bước 6: Chia sẻ file khi “Requesting App” gởi yêu cầu.
 mResultIntent.setDataAndType(fileUri, getContentResolver().getType(fileUri));
 MainActivity.this.setResult(Activity.RESULT_OK, mResultIntent);
 ....
@@ -136,7 +165,6 @@ Finish process and return value for `Requesting App`
 ```java
 ....
 
-// Bước 7: Quay lại “Requesting App”
 finish();
 ....
 
